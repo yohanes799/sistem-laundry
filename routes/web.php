@@ -7,6 +7,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\FinanceController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -42,3 +43,7 @@ Route::get('/reports', [ReportController::class, 'index'])
     ->name('reports.index');
 Route::get('/reports/print', [ReportController::class, 'print'])
     ->name('reports.print');
+Route::get('/finances', [FinanceController::class, 'index'])
+    ->name('finances.index');
+Route::get('/finances/print', [FinanceController::class, 'print'])
+    ->name('finances.print');

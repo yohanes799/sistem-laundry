@@ -165,6 +165,11 @@
         <i class="bi bi-receipt"></i>
         Daftar Transaksi
     </a>
+    <a href="{{ route('finances.index') }}"
+        class="nav-link {{ request()->routeIs('finances.*') ? 'active' : '' }}">
+        <i class="bi bi-cash-coin"></i>
+        <span>Keuangan</span>
+    </a>
 
 </nav>
     </aside>
