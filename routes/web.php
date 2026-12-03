@@ -5,16 +5,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\OrderController;
-
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
-    return redirect('/dashboard');
-}) ->name('dashboard');;
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
+    return redirect()->route('dashboard');
 });
 
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
+    
 Route::resource('customers', CustomerController::class)
     ->except(['show']);
 
