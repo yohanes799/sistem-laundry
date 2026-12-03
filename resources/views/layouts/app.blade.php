@@ -148,10 +148,13 @@
         <span>Pembayaran</span>
     </a>
 
-    <a href="#">
-        <i class="bi bi-bar-chart"></i>
-        <span>Laporan</span>
-    </a>
+<a href="{{ route('reports.index') }}"
+   class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+
+    <i class="bi bi-file-earmark-bar-graph"></i>
+    <span>Laporan</span>
+
+</a>
 
     <a href="{{ route('orders.create') }}" class="nav-link">
         <i class="bi bi-receipt"></i>

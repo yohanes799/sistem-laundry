@@ -6,6 +6,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ReportController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -13,7 +14,7 @@ Route::get('/', function () {
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
-    
+
 Route::resource('customers', CustomerController::class)
     ->except(['show']);
 
@@ -36,3 +37,8 @@ Route::put('/orders/{order}/status', [OrderController::class, 'updateStatus'])
     ->name('orders.updateStatus');
 Route::put('/orders/{order}/payment-status', [OrderController::class, 'updatePaymentStatus'])
     ->name('orders.updatePaymentStatus');
+// Laporan Transaksi
+Route::get('/reports', [ReportController::class, 'index'])
+    ->name('reports.index');
+Route::get('/reports/print', [ReportController::class, 'print'])
+    ->name('reports.print');
