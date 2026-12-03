@@ -81,14 +81,39 @@ class OrderController extends Controller
     }
 
     // Menampilkan daftar transaksi
-    public function index()
-    {
-        $orders = Order::with('customer')
-            ->latest()
-            ->paginate(10);
+public function index(Request $request)
+{
+    $query = Order::with('customer');
 
-        return view('orders.index', compact('orders'));
+    // Pencarian invoice atau nama pelanggan
+    if ($request->filled('search')) {
+        $search = $request->search;
+
+        $query->where(function ($q) use ($search) {
+            $q->where('invoice_number', 'LIKE', "%{$search}%")
+                ->orWhereHas('customer', function ($customerQuery) use ($search) {
+                    $customerQuery->where('name', 'LIKE', "%{$search}%");
+                });
+        });
     }
+
+    // Filter status laundry
+    if ($request->filled('status')) {
+        $query->where('status', $request->status);
+    }
+
+    // Filter status pembayaran
+    if ($request->filled('payment_status')) {
+        $query->where('payment_status', $request->payment_status);
+    }
+
+    // Ambil data dengan pagination
+    $orders = $query->latest()
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('orders.index', compact('orders'));
+}
 
     // Menampilkan detail transaksi
     public function show(Order $order)
@@ -117,5 +142,24 @@ class OrderController extends Controller
             ->route('orders.show', $order->id)
             ->with('success', 'Status laundry berhasil diperbarui!');
     }
+
+    // Mengubah status pembayaran
+public function updatePaymentStatus(Request $request, Order $order)
+{
+    $validated = $request->validate([
+        'payment_status' => [
+            'required',
+            'in:unpaid,paid'
+        ],
+    ]);
+
+    $order->update([
+        'payment_status' => $validated['payment_status'],
+    ]);
+
+    return redirect()
+        ->route('orders.show', $order->id)
+        ->with('success', 'Status pembayaran berhasil diperbarui!');
+}
 
 }

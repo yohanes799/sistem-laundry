@@ -7,6 +7,16 @@
 
 @section('content')
 
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show no-print" role="alert">
+            {{ session('success') }}
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
+    {{-- LANJUTAN KONTEN DETAIL TRANSAKSI --}}
+
 <div class="container-fluid">
 
     {{-- HEADER --}}
@@ -278,6 +288,66 @@
                     </div>
 
                 </div>
+
+                {{-- FORM UPDATE STATUS PEMBAYARAN --}}
+<div class="card border-success mt-4 mb-4 no-print">
+
+    <div class="card-header bg-success text-white">
+        <strong>
+            <i class="bi bi-cash-coin"></i>
+            Update Status Pembayaran
+        </strong>
+    </div>
+
+    <div class="card-body">
+
+        <form action="{{ route('orders.updatePaymentStatus', $order->id) }}"
+            method="POST">
+
+            @csrf
+            @method('PUT')
+
+            <div class="mb-3">
+
+                <label for="payment_status" class="form-label">
+                    Pilih Status Pembayaran
+                </label>
+
+                <select name="payment_status"
+                        id="payment_status"
+                        class="form-select"
+                        required>
+
+                    <option value="unpaid"
+                        {{ $order->payment_status == 'unpaid' ? 'selected' : '' }}>
+                        Belum Bayar
+                    </option>
+
+                    <option value="paid"
+                        {{ $order->payment_status == 'paid' ? 'selected' : '' }}>
+                        Lunas
+                    </option>
+
+                </select>
+
+                @error('payment_status')
+                    <div class="text-danger mt-1">
+                        {{ $message }}
+                    </div>
+                @enderror
+
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-save"></i>
+                Simpan Status Pembayaran
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
 
                 <div class="col-md-6">
 

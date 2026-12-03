@@ -47,6 +47,129 @@
 
     @endif
 
+        {{-- PENCARIAN DAN FILTER TRANSAKSI --}}
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">
+                <i class="bi bi-funnel"></i>
+                Pencarian dan Filter Transaksi
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form action="{{ route('orders.index') }}" method="GET">
+
+                <div class="row g-3">
+
+                    {{-- PENCARIAN --}}
+                    <div class="col-md-4">
+                        <label for="search" class="form-label">
+                            Cari Invoice / Pelanggan
+                        </label>
+
+                        <input
+                            type="text"
+                            name="search"
+                            id="search"
+                            class="form-control"
+                            placeholder="Masukkan invoice atau nama pelanggan"
+                            value="{{ request('search') }}"
+                        >
+                    </div>
+
+                    {{-- FILTER STATUS LAUNDRY --}}
+                    <div class="col-md-3">
+                        <label for="status" class="form-label">
+                            Status Laundry
+                        </label>
+
+                        <select name="status" id="status" class="form-select">
+
+                            <option value="">Semua Status</option>
+
+                            <option value="received" {{ request('status') == 'received' ? 'selected' : '' }}>
+                                Diterima
+                            </option>
+
+                            <option value="washing" {{ request('status') == 'washing' ? 'selected' : '' }}>
+                                Sedang Dicuci
+                            </option>
+
+                            <option value="drying" {{ request('status') == 'drying' ? 'selected' : '' }}>
+                                Sedang Dikeringkan
+                            </option>
+
+                            <option value="ironing" {{ request('status') == 'ironing' ? 'selected' : '' }}>
+                                Sedang Disetrika
+                            </option>
+
+                            <option value="ready" {{ request('status') == 'ready' ? 'selected' : '' }}>
+                                Siap Diambil
+                            </option>
+
+                            <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>
+                                Selesai
+                            </option>
+
+                        </select>
+                    </div>
+
+                    {{-- FILTER PEMBAYARAN --}}
+                    <div class="col-md-3">
+                        <label for="payment_status" class="form-label">
+                            Status Pembayaran
+                        </label>
+
+                        <select name="payment_status"
+                                id="payment_status"
+                                class="form-select">
+
+                            <option value="">Semua Pembayaran</option>
+
+                            <option value="paid" {{ request('payment_status') == 'paid' ? 'selected' : '' }}>
+                                Lunas
+                            </option>
+
+                            <option value="unpaid" {{ request('payment_status') == 'unpaid' ? 'selected' : '' }}>
+                                Belum Bayar
+                            </option>
+
+                        </select>
+                    </div>
+
+                    {{-- TOMBOL --}}
+                    <div class="col-md-2 d-flex align-items-end">
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i>
+                            Cari
+                        </button>
+
+                    </div>
+
+                </div>
+
+                {{-- RESET --}}
+                <div class="mt-3">
+
+                    <a href="{{ route('orders.index') }}"
+                       class="btn btn-outline-secondary btn-sm">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Reset Filter
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
     {{-- TABEL TRANSAKSI --}}
     <div class="card shadow-sm">
 

@@ -35,3 +35,5 @@ Route::get('/orders/{order}', [OrderController::class, 'show'])
 
 Route::put('/orders/{order}/status', [OrderController::class, 'updateStatus'])
     ->name('orders.updateStatus');
+Route::put('/orders/{order}/payment-status', [OrderController::class, 'updatePaymentStatus'])
+    ->name('orders.updatePaymentStatus');
