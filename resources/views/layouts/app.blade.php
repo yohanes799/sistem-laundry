@@ -235,16 +235,18 @@
 
             </a>
 
-            <!-- PEMBAYARAN -->
-            <a href="{{ route('orders.index') }}">
+            {{-- PEMBAYARAN --}}
+            <a href="{{ route('payments.index') }}"
+            class="{{ request()->routeIs('payments.*') ? 'active' : '' }}">
 
                 <i class="bi bi-cash-stack"></i>
                 <span>Pembayaran</span>
 
             </a>
 
-            <!-- DAFTAR TRANSAKSI -->
-            <a href="{{ route('orders.index') }}">
+            {{-- DAFTAR TRANSAKSI --}}
+            <a href="{{ route('transactions.index') }}"
+            class="{{ request()->routeIs('transactions.*') ? 'active' : '' }}">
 
                 <i class="bi bi-receipt"></i>
                 <span>Daftar Transaksi</span>

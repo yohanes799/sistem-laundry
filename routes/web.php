@@ -140,6 +140,12 @@ Route::middleware('auth')->group(function () {
 
         Route::put('/orders/{order}/payment-status', [OrderController::class, 'updatePaymentStatus'])
             ->name('orders.updatePaymentStatus');
+        
+        Route::get('/payments', [OrderController::class, 'payments'])
+            ->name('payments.index');
+
+        Route::get('/transactions', [OrderController::class, 'transactions'])
+            ->name('transactions.index');
 
     });
 
